@@ -48,7 +48,7 @@ jobs:
           FAST_MODEL: ${{ vars.FAST_MODEL }}
           MAX_TURNS: ${{ vars.MAX_TURNS || '250' }}
         run: |
-          set -e
+          set -eo pipefail
           npm i -g @anthropic-ai/claude-code
           if [ "$PROVIDER" = "deepseek" ]; then
             [ -n "$DEEPSEEK_KEY" ] || { echo "::error::Secret DEEPSEEK_API_KEY rong"; exit 1; }
