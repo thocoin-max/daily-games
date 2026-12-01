@@ -1,0 +1,67 @@
+name: daily-game
+
+on:
+  schedule:
+    - cron: "7 0 * * *" # 09:07 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: daily-game
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GODOT_VER: "4.7.2"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Godot + export templates
+        run: |
+          set -e
+          cd /tmp
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VER}-stable"
+          curl -sSLO "$base/Godot_v${GODOT_VER}-stable_linux.x86_64.zip"
+          unzip -q "Godot_v${GODOT_VER}-stable_linux.x86_64.zip"
+          sudo mv "Godot_v${GODOT_VER}-stable_linux.x86_64" /usr/local/bin/godot
+          curl -sSLO "$base/Godot_v${GODOT_VER}-stable_export_templates.tpz"
+          unzip -q "Godot_v${GODOT_VER}-stable_export_templates.tpz"
+          dest="$HOME/.local/share/godot/export_templates/${GODOT_VER}.stable"
+          mkdir -p "$dest" && mv templates/* "$dest/"
+          godot --version
+
+      - name: Generate game
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: "Đọc và thực hiện CHÍNH XÁC pipeline/PROMPT.md. Ngày hôm nay lấy bằng lệnh `date +%F`."
+          claude_args: >-
+            --model ${{ vars.CLAUDE_MODEL || 'claude-sonnet-5-5' }}
+            --max-turns 250
+            --allowedTools "Bash,Read,Write,Edit,MultiEdit,Glob,Grep,WebSearch,WebFetch,Task"
+
+      - name: Export new games to web
+        run: python3 pipeline/export_new.py
+
+      - name: Build portal
+        env:
+          SITE_TITLE: ${{ vars.SITE_TITLE || 'Daily Games' }}
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          KOFI_URL: ${{ vars.KOFI_URL }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+        run: python3 pipeline/build_portal.py
+
+      - name: Commit & push
+        run: |
+          git config user.name "daily-game-bot"
+          git config user.email "daily-game-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "game: $(date +%F)" || exit 0
+          git push
