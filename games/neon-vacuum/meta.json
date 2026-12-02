@@ -1,0 +1,25 @@
+{
+  "slug": "neon-vacuum",
+  "title": "Neon Vacuum",
+  "tagline": "Move. It shoots. Survive the swarm.",
+  "description": "Neon Vacuum is a fast single-finger bullet-heaven shooter: you only move your drone while it auto-fires at the swarm closing in from every side. Collect glowing gems to level up and pick one of three upgrades, then fill the vacuum ring to trigger a Magnet Burst that sucks in every gem and doubles your fire rate. Survive the waves, beat the boss every fifth round, and chase your best score.",
+  "genre": "Shooter",
+  "controls": "Drag / WASD / mouse to move (floating joystick on touch). Your drone auto-fires. Tap, click, Space or Enter to start and replay. Press 1/2/3 or tap a card to pick an upgrade. M mutes.",
+  "date": "2026-12-02",
+  "mechanic": "auto-shooter bullet-heaven: move-only, auto-fire, gem XP + level-up choices, Magnet Burst twist",
+  "trend_sources": [
+    "https://itch.io/games/genre-shooter/top-sellers/free/platform-web",
+    "https://itch.io/top-sellers/free/html5"
+  ],
+  "howto_en": [
+    "👆 Drag to move your drone",
+    "🎯 Grab gems to level up",
+    "⚠️ Don't stop — they swarm"
+  ],
+  "howto_vi": [
+    "👆 Kéo để di chuyển drone",
+    "🎯 Nhặt đá để lên cấp",
+    "⚠️ Đừng dừng — quái vây đấy"
+  ],
+  "verified": true
+}

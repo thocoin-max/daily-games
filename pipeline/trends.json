@@ -1,5 +1,24 @@
 {
  "date": "2026-12-02",
+ "genre_today": {
+  "key": "shooter",
+  "name_vi": "Bắn súng",
+  "subtype_options": [
+   "Auto-shooter sinh tồn (kiểu bullet-heaven): nhân vật tự bắn, người chơi chỉ di chuyển; quái kéo đến theo đợt; nhặt kinh nghiệm, lên cấp chọn 1 trong 3 nâng cấp",
+   "Bắn máy bay dọc màn hình (shmup): kéo ngón tay để di chuyển, tự bắn liên tục; boss mỗi 60 giây; vật phẩm tăng hoả lực",
+   "Twin-stick top-down: di chuyển bằng joystick trái, ngắm/bắn bằng joystick phải (mobile) hoặc WASD + chuột (PC); đấu trường bị thu hẹp",
+   "Phòng thủ tháp pháo: chạm để xoay và bắn pháo đài ở giữa; quái đến từ 4 phía; giữa các đợt mua nâng cấp",
+   "Bắn bia phản xạ: chạm để bắn, đạn nảy vào tường; mỗi màn ít đạn, phá hết mục tiêu để qua màn",
+   "Bắn súng góc nhìn thứ nhất 3D đơn giản (Three.js): hành lang, quái dạng khối, chạm/click để bắn, tự động tiến lên (on-rails)"
+  ],
+  "rules": [
+   "Mobile: joystick ảo xuất hiện ở chỗ ngón tay chạm (floating joystick), bán kính ≥ 60px; mặc định tự bắn để chỉ cần 1 ngón.",
+   "Đạn và quái dùng object pool; tối đa 300 đạn và 150 quái cùng lúc; giữ 60 FPS.",
+   "Phản hồi khi trúng: quái nháy trắng 80ms, bật lùi, số sát thương bay lên, rung màn hình nhẹ.",
+   "Có đợt (wave) rõ ràng, hiển thị 'Wave N'; boss có thanh máu.",
+   "Nâng cấp giữa trận: 3 lựa chọn, mỗi lựa chọn có icon + 1 dòng mô tả song ngữ."
+  ]
+ },
  "sources": {
   "itch_new_popular_html5": [
    {
@@ -186,167 +205,167 @@
   "itch_top_sellers_html5": [
    {
     "title": "Of The World",
-    "blurb": "56 million litres of mountain. One teaspoon. Move it.",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "Move the Mountain with a Spoon",
-    "blurb": "Gore ragdoll sandbox: shoot, saw and dismember dummies with X-ray anatomy. Play in your browser or download.",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "Flopbox – Gore Ragdoll Physics Sandbox",
-    "blurb": "18+ Yandere",
+    "blurb": "",
     "genre": "Visual Novel"
    },
    {
     "title": "The Freak Circus",
-    "blurb": "A simple casual game about harvesting and gathering resources",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "Sprout Valley",
-    "blurb": "Build military equipment and watch how they change the world!",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "The Manufacturer: Arms and Industry",
-    "blurb": "Nonogram Exploration Adventure",
+    "blurb": "",
     "genre": "Puzzle"
    },
    {
     "title": "Taiyaki Fabulous Test Kitchen",
-    "blurb": "Lead a protracted people's war against a semi-feudal dictatorship. Then, forge a new path. For the workers!",
+    "blurb": "",
     "genre": "Strategy"
    },
    {
     "title": "Prairie Fire: Socialist Strategy Game",
-    "blurb": "The coolest rhythm game",
+    "blurb": "",
     "genre": "Rhythm"
    },
    {
     "title": "Friday Night Funkin'",
-    "blurb": "An anatomy and physics sandbox. Every bullet is tracked through skin, muscle, bone and organ.",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "Trauma lab",
-    "blurb": "A horror point-and-click game made with 30% nostalgia, and 70% sass.",
+    "blurb": "",
     "genre": "Action"
    },
    {
     "title": "[FULL] DECOGEAR DIMENSIONS",
-    "blurb": "An incremental game where you open booster packs full of heroes to fight hordes of monsters",
+    "blurb": "",
     "genre": "Adventure"
    },
    {
     "title": "The World Is Doomed Unless I Can Raise My Power Level to 1,000,000 and Confront the Demon Lord",
-    "blurb": "Nonogram Exploration Adventure",
+    "blurb": "",
     "genre": "Adventure"
    },
    {
     "title": "Batty Zabella",
-    "blurb": "Watch every byte move: 100 animated, interactive 6502 lessons — stack, JSR/RTS, flags, branches, C64/NES/Atari 2600.",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "Booster Pack Heroes",
-    "blurb": "Physics boxing where every punch is a real collision.",
+    "blurb": "",
     "genre": "Puzzle"
    },
    {
     "title": "Taiyaki Fabulous Museum of Fish",
-    "blurb": "A mii maker inspired character creator with religious theme",
+    "blurb": "",
     "genre": "Educational"
    },
    {
     "title": "Visualize 6502",
-    "blurb": "Watch the Motorola 68000 move every byte — 100 animated lessons, then the Amiga's Copper, Blitter and sprites.",
+    "blurb": "",
     "genre": "Fighting"
    },
    {
     "title": "Undercard Physics Boxing",
-    "blurb": "Bounce and become PRISMATIC (PICO-8).",
+    "blurb": "",
     "genre": "Educational"
    },
    {
     "title": "Sinner Maker (demo)",
-    "blurb": "Create creatures and let them evolve to see how they master various tasks.",
+    "blurb": "",
     "genre": "Platformer"
    },
    {
     "title": "Visualize 680x0",
-    "blurb": "A cozy first-person balloon game: pop, stomp, squeeze and sit your way through the mess the party left behind.",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "Prism Planet",
-    "blurb": "Side effects may vary.",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "Evolution",
-    "blurb": "You installed FREE_RAM_DOUBLER.exe. Now the windows won't stop.",
+    "blurb": "",
     "genre": "Visual Novel"
    },
    {
     "title": "After Party (v0.99)",
-    "blurb": "Master the dungeons while staying alive  in search of penitence.",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "OVERD0SE",
-    "blurb": "Pokémon Tower Defense",
+    "blurb": "",
     "genre": "Adventure"
    },
    {
     "title": "Alt+F4",
-    "blurb": "Nanami wanted peace. You gave him paradise. Now, how far will you go to keep it?",
+    "blurb": "",
     "genre": "Strategy"
    },
    {
     "title": "Traumatarium: Penitent",
-    "blurb": "OpenTTD and TransportFever inspired transport tycoon simulator / manager.",
+    "blurb": "",
     "genre": "Visual Novel"
    },
    {
     "title": "PokéPath TD",
-    "blurb": "72 million litres. One teaspoon. Empty Bottomless Lake and find what's down there.",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "Stay With Me",
-    "blurb": "A robot buddy crime drama",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "One More Route - TransportIt!",
-    "blurb": "A game about life, love, loss and time",
+    "blurb": "",
     "genre": "Puzzle"
    },
    {
     "title": "Drain The Lake with a Spoon",
-    "blurb": "Stack monsters into delightful combos.",
+    "blurb": "",
     "genre": "Visual Novel"
    },
    {
     "title": "Robot Heist",
-    "blurb": "Build logical proofs from simple rules",
+    "blurb": "",
     "genre": "Strategy"
    },
    {
     "title": "The Year After",
-    "blurb": "Build (or rebuild) your Tiny Death Star like it's 2014!",
+    "blurb": "",
     "genre": "Puzzle"
    },
    {
     "title": "Solitomb",
-    "blurb": "Platformer for Game Boy Color",
+    "blurb": "",
     "genre": "Platformer"
    },
    {
     "title": "Deductum",
-    "blurb": "Cleavers, Cannons or Railguns - Anything will do. Grab what you can, scrap the rest.",
+    "blurb": "",
     "genre": "Card Game"
    },
    {

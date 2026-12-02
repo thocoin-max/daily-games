@@ -1,4 +1,5 @@
 [
   {"slug":"egg-heist","title":"Egg Heist","mechanic":"steal-and-escape stealth","date":"2026-12-01"},
-  {"slug":"bail-the-flood","title":"Bail the Flood","mechanic":"tap-to-bail a rising flood","date":"2026-12-02"}
+  {"slug":"bail-the-flood","title":"Bail the Flood","mechanic":"tap-to-bail a rising flood","date":"2026-12-02"},
+  {"slug":"neon-vacuum","title":"Neon Vacuum","mechanic":"move-only auto-shooter (bullet-heaven) with gem XP and upgrade choices","genre":"shooter","subtype":"Auto-shooter sinh tồn (kiểu bullet-heaven): nhân vật tự bắn, người chơi chỉ di chuyển; quái kéo đến theo đợt; nhặt kinh nghiệm, lên cấp chọn 1 trong 3 nâng cấp","date":"2026-12-02"}
 ]
