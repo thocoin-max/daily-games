@@ -2,7 +2,7 @@ name: daily-game
 
 on:
   schedule:
-    - cron: "7 0 * * *"
+    - cron: "7 0 * * *" # 09:07 KST
   workflow_dispatch:
 
 permissions:
@@ -15,29 +15,58 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
-    env:
-      GODOT_VER: "4.7.2"
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
-
-      - name: Setup Godot + export templates
-        run: |
-          set -e
-          cd /tmp
-          base="https://github.com/godotengine/godot/releases/download/${GODOT_VER}-stable"
-          curl -sSLO "$base/Godot_v${GODOT_VER}-stable_linux.x86_64.zip"
-          unzip -q "Godot_v${GODOT_VER}-stable_linux.x86_64.zip"
-          sudo mv "Godot_v${GODOT_VER}-stable_linux.x86_64" /usr/local/bin/godot
-          curl -sSLO "$base/Godot_v${GODOT_VER}-stable_export_templates.tpz"
-          unzip -q "Godot_v${GODOT_VER}-stable_export_templates.tpz"
-          dest="$HOME/.local/share/godot/export_templates/${GODOT_VER}.stable"
-          mkdir -p "$dest" && mv templates/* "$dest/"
-          godot --version
 
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
+
+      - name: Install tools (Playwright, Three.js, Claude Code)
+        run: |
+          set -eo pipefail
+          cd pipeline
+          npm i --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          mkdir -p ../docs/vendor
+          cp node_modules/three/build/three.module.min.js ../docs/vendor/
+          npm i -g @anthropic-ai/claude-code
+
+      - name: Fetch OpenGame skill (once)
+        run: |
+          if [ ! -f .claude/skills/openmotion-game/SKILL.md ]; then
+            tmp=$(mktemp -d)
+            git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false \
+              clone -q --depth 1 --filter=blob:none --sparse https://github.com/nexu-io/opengame.git "$tmp/og" || exit 0
+            git -C "$tmp/og" sparse-checkout set skills/openmotion-game || exit 0
+            mkdir -p .claude/skills
+            cp -r "$tmp/og/skills/openmotion-game" .claude/skills/ || true
+            ls .claude/skills/openmotion-game || true
+          fi
+
+      - name: Fetch ECC parts (once)
+        run: |
+          if [ ! -f .claude/rules/ecc/.installed ]; then
+            tmp=$(mktemp -d)
+            git clone -q --depth 1 --filter=blob:none --sparse https://github.com/affaan-m/everything-claude-code.git "$tmp/ecc" || exit 0
+            git -C "$tmp/ecc" sparse-checkout set agents rules/common rules/typescript || exit 0
+            mkdir -p .claude/agents .claude/rules/ecc
+            for a in code-reviewer build-error-resolver planner; do
+              [ -f "$tmp/ecc/agents/$a.md" ] && cp "$tmp/ecc/agents/$a.md" ".claude/agents/ecc-$a.md"
+            done
+            for r in coding-style performance security patterns; do
+              [ -f "$tmp/ecc/rules/common/$r.md" ] && cp "$tmp/ecc/rules/common/$r.md" ".claude/rules/ecc/common-$r.md"
+            done
+            for r in coding-style patterns; do
+              [ -f "$tmp/ecc/rules/typescript/$r.md" ] && cp "$tmp/ecc/rules/typescript/$r.md" ".claude/rules/ecc/js-$r.md"
+            done
+            touch .claude/rules/ecc/.installed
+            ls .claude/agents/ecc-* .claude/rules/ecc || true
+          fi
+
+      - name: Fetch trends
+        run: python3 pipeline/trends.py
 
       - name: Generate game
         env:
@@ -46,10 +75,9 @@ jobs:
           DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           MODEL: ${{ vars.MODEL }}
           FAST_MODEL: ${{ vars.FAST_MODEL }}
-          MAX_TURNS: ${{ vars.MAX_TURNS || '250' }}
+          MAX_TURNS: ${{ vars.MAX_TURNS || '150' }}
         run: |
           set -eo pipefail
-          npm i -g @anthropic-ai/claude-code
           if [ "$PROVIDER" = "deepseek" ]; then
             [ -n "$DEEPSEEK_KEY" ] || { echo "::error::Secret DEEPSEEK_API_KEY rong"; exit 1; }
             export ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"
@@ -62,24 +90,30 @@ jobs:
             export ANTHROPIC_DEFAULT_OPUS_MODEL="$MODEL" ANTHROPIC_DEFAULT_SONNET_MODEL="$MODEL"
             export ANTHROPIC_DEFAULT_HAIKU_MODEL="$FAST_MODEL" CLAUDE_CODE_SUBAGENT_MODEL="$FAST_MODEL"
           else
+            [ -n "$ANTHROPIC_KEY" ] || { echo "::error::Secret ANTHROPIC_API_KEY rong"; exit 1; }
             export ANTHROPIC_API_KEY="$ANTHROPIC_KEY"
             MODEL="${MODEL:-claude-sonnet-5-5}"
           fi
-          claude -p "Doc va thuc hien CHINH XAC pipeline/PROMPT.md. Ngay hom nay lay bang lenh date +%F. WebSearch co the khong kha dung: khi do dung curl -sL de doc itch.io/games/new-and-popular/html5, reddit.com/r/WebGames/top.json?t=week (header User-Agent: daily-game-bot), crazygames.com/new." \
+          claude -p "Doc va thuc hien CHINH XAC pipeline/PROMPT.md. Ngay hom nay: $(date +%F)." \
             --model "$MODEL" \
             --max-turns "$MAX_TURNS" \
             --dangerously-skip-permissions \
             --output-format text | tee /tmp/claude.log
 
-      - name: Export new games to web
+      - name: Export games
         run: python3 pipeline/export_new.py
+
+      - name: Final verify (mark broken)
+        run: node pipeline/verify.mjs --pending --mark
 
       - name: Build portal
         env:
           SITE_TITLE: ${{ vars.SITE_TITLE || 'Daily Games' }}
+          SITE_TAGLINE: ${{ vars.SITE_TAGLINE }}
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           KOFI_URL: ${{ vars.KOFI_URL }}
           CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
         run: python3 pipeline/build_portal.py
 
       - name: Commit & push
@@ -88,4 +122,15 @@ jobs:
           git config user.email "daily-game-bot@users.noreply.github.com"
           git add -A
           git commit -m "game: $(date +%F)" || exit 0
+          git pull --rebase -X ours || true
           git push
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Daily game $(date +%F)"
+            for m in games/*/meta.json; do
+              python3 -c "import json,sys;m=json.load(open('$m'));print('- %s %s %s'%(m.get('date',''),m.get('title',''),'❌ '+'; '.join(m.get('errors',[]))[:200] if m.get('broken') else '✅'))"
+            done | sort -r | head -5
+          } >> "$GITHUB_STEP_SUMMARY"

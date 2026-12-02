@@ -1,2 +1,3 @@
-# Godot engine cache (regenerated on every import)
+pipeline/node_modules/
 .godot/
+*.tmp

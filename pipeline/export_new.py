@@ -1,51 +1,60 @@
 import json
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GAMES = ROOT / "games"
 OUT = ROOT / "docs" / "games"
 PRESET = ROOT / "pipeline" / "export_presets.cfg"
+SKIP = {"DESIGN.md", "TREND.md", "meta.json", "README.md"}
 
 
-def run(cmd, cwd):
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=900)
-    return p.returncode, p.stdout + p.stderr
+def meta_of(game: Path):
+    p = game / "meta.json"
+    return json.loads(p.read_text()) if p.exists() else None
 
 
-def export(game: Path) -> bool:
-    slug = game.name
-    dest = OUT / slug
-    if (dest / "index.html").exists():
-        return True
-    if not (game / "project.godot").exists() or not (game / "meta.json").exists():
-        print(f"[skip] {slug}: thiếu project.godot/meta.json")
-        return False
+def export_html5(game: Path):
+    dest = OUT / game.name
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(game, dest, ignore=lambda d, names: [n for n in names if n in SKIP or n.endswith(".import")])
+    print(f"[html5] {game.name}")
+
+
+def export_godot(game: Path):
+    dest = OUT / game.name
+    if (dest / "index.html").exists() or not shutil.which("godot"):
+        return
     if not (game / "export_presets.cfg").exists():
         shutil.copy(PRESET, game / "export_presets.cfg")
-    run(["godot", "--headless", "--import"], game)
+    subprocess.run(["godot", "--headless", "--import"], cwd=game, capture_output=True, timeout=900)
     dest.mkdir(parents=True, exist_ok=True)
-    code, log = run(["godot", "--headless", "--export-release", "Web", str(dest / "index.html")], game)
-    if code != 0 or not (dest / "index.wasm").exists():
-        print(f"[fail] {slug}\n{log[-3000:]}")
+    p = subprocess.run(["godot", "--headless", "--export-release", "Web", str(dest / "index.html")],
+                       cwd=game, capture_output=True, text=True, timeout=900)
+    if p.returncode != 0 or not (dest / "index.wasm").exists():
+        print(f"[fail] {game.name}\n{(p.stdout + p.stderr)[-2000:]}")
         shutil.rmtree(dest, ignore_errors=True)
-        meta = json.loads((game / "meta.json").read_text())
-        meta["broken"] = True
-        (game / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
-        return False
-    if (game / "cover.svg").exists():
-        shutil.copy(game / "cover.svg", dest / "cover.svg")
-    print(f"[ok] {slug}")
-    return True
+        return
+    for f in ("cover.svg", "cover.png"):
+        if (game / f).exists():
+            shutil.copy(game / f, dest / f)
+    print(f"[godot] {game.name}")
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    results = [export(g) for g in sorted(GAMES.iterdir()) if g.is_dir()]
-    if results and not any(results):
-        sys.exit(1)
+    if not GAMES.exists():
+        return
+    for game in sorted(p for p in GAMES.iterdir() if p.is_dir()):
+        meta = meta_of(game)
+        if not meta or meta.get("broken"):
+            continue
+        if (game / "project.godot").exists():
+            export_godot(game)
+        elif (game / "index.html").exists():
+            export_html5(game)
 
 
 if __name__ == "__main__":

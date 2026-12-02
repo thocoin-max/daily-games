@@ -1,48 +1,53 @@
-# Daily Game Pipeline
+# Daily Game Pipeline v2 (HTML5)
 
-Chạy tuần tự 5 bước. Không hỏi lại. Không commit, không sửa `docs/` (workflow tự làm).
-Nếu thư mục `.claude/agents` tồn tại (Claude Code Game Studios), dùng Task tool gọi các agent phù hợp (creative director, game designer, gameplay programmer, QA) cho từng bước.
+Chạy tuần tự các bước. Không hỏi lại. Không commit. Không sửa `docs/`, `pipeline/`, `.github/`.
+Chỉ tạo file trong `games/<slug>/` và cập nhật `pipeline/history.json`.
+
+## 0. Kỹ năng
+- Nếu có `.claude/skills/openmotion-game/SKILL.md`: đọc nó và các handbook về game feel, 3C (controls/camera/character), juice, audio, QA. Áp dụng nguyên tắc vào game HTML5. Bỏ qua mọi phần yêu cầu MCP server, Studio, OpenDesign Cloud hay publish của OpenGame.
+- Nếu có `.claude/agents` (Claude Code Game Studios): có thể dùng Task tool cho vai game designer và QA.
+- Nếu có `.claude/agents/ecc-code-reviewer.md`: sau khi verify PASS lần đầu, gọi agent này review `games/<slug>/` (bug logic, rò rỉ bộ nhớ, vòng lặp, xử lý input) rồi sửa những điểm nghiêm trọng và verify lại.
+- Nếu verify FAIL 3 vòng liên tiếp và có `.claude/agents/ecc-build-error-resolver.md`: gọi agent này với log lỗi.
+- Bỏ qua các quy tắc ECC về test coverage, git, PR, TDD, file > 400 dòng: không áp dụng cho game 1 thư mục.
 
 ## 1. Trend
-- Đọc `pipeline/history.json` để biết các game/cơ chế đã làm; KHÔNG lặp cơ chế cốt lõi trong 14 game gần nhất.
-- WebSearch tối thiểu 6 truy vấn, ví dụ:
-  - itch.io new and popular HTML5 games this week
-  - CrazyGames trending games / Poki new games
-  - viral mobile game mechanic TikTok this week
-  - reddit r/WebGames top this week
-  - Steam Next Fest / trending indie hypercasual mechanic
-- Chọn 1 cơ chế đang lên, làm được trong 1 phiên. Chỉ lấy cảm hứng cơ chế; KHÔNG dùng tên, nhân vật, art, thương hiệu của game khác.
+- Đọc `pipeline/trends.json` (dữ liệu itch.io + Reddit tuần này, đã tải sẵn) và `pipeline/history.json`.
+- WebSearch nếu có; nếu lỗi thì bỏ qua, KHÔNG thử lại quá 1 lần.
+- KHÔNG lặp cơ chế cốt lõi của 14 game gần nhất trong history.
+- Chọn 1 cơ chế đang lên, phiên chơi 1–5 phút, chơi được ngay không cần hướng dẫn dài.
+- Chỉ lấy cảm hứng cơ chế; KHÔNG dùng tên, nhân vật, art, thương hiệu của game khác.
 
-## 2. Ý tưởng
-- `slug` = kebab-case tiếng Anh, duy nhất (kiểm tra `games/`).
-- Ghi `games/<slug>/DESIGN.md`: pitch 1 câu, core loop, điều khiển, điều kiện thua/thắng, độ khó tăng dần, lý do theo trend + link nguồn.
-- Phạm vi: phiên chơi 2–5 phút, 1 cơ chế chính + 1 twist.
+## 2. Thiết kế
+- `slug` kebab-case tiếng Anh, duy nhất (kiểm tra `games/`).
+- `games/<slug>/DESIGN.md`: pitch 1 câu, core loop, điều khiển, thua/thắng, độ khó tăng dần, hook giữ chân (combo, kỷ lục, unlock), lý do theo trend + nguồn.
 
-## 3. Build (Godot 4.7, GDScript)
-Tạo project tại `games/<slug>/` với `project.godot`. Bắt buộc:
-- Không asset ngoài: vẽ bằng `Polygon2D`/`_draw()`/shader, màu palette thống nhất; particle bằng `CPUParticles2D`; âm thanh bằng `AudioStreamGenerator` hoặc bỏ qua.
-- Viewport 1280x720, `stretch/mode="canvas_items"`, `stretch/aspect="expand"`.
-- Renderer: `rendering/renderer/rendering_method="gl_compatibility"`.
-- Màn hình: Title → Gameplay → Game Over (Restart). Có điểm, high score lưu `user://save.cfg`.
-- Điều khiển chuột/bàn phím VÀ cảm ứng (`InputEventScreenTouch`/`ScreenDrag`).
-- Juice: screen shake, tween, particle khi ghi điểm/chết.
-- Copy `pipeline/export_presets.cfg` vào `games/<slug>/export_presets.cfg`.
+## 3. Build (HTML5, JavaScript thuần)
+Tạo `games/<slug>/index.html` + `games/<slug>/game.js` (thêm module nếu cần). Bắt buộc:
+- Không CDN, không request ra ngoài, không file > 500 KB, tổng thư mục < 1 MB.
+- 2D: Canvas 2D. 3D (chỉ khi thật cần): `import * as THREE from "../../vendor/three.module.min.js"` (`<script type="module">`).
+- Art bằng code (hình khối, gradient, particle); âm thanh bằng WebAudio tổng hợp, chỉ khởi tạo sau thao tác đầu tiên.
+- Canvas full khung, responsive theo `resize`, nhân `devicePixelRatio` (tối đa 2), không cuộn trang, `touch-action:none`.
+- Màn hình: Title → Playing → Game over (hiện điểm, kỷ lục, nút/Space/chạm để chơi lại).
+- Điều khiển: bàn phím + chuột + cảm ứng (pointer events). Bắt đầu game bằng click, chạm, Space hoặc Enter.
+- Kỷ lục lưu `localStorage` trong try/catch.
+- Tạm dừng khi `document.hidden`.
+- Juice: screen shake, tween, particle, flash khi ghi điểm/thua; độ khó tăng dần.
+- BẮT BUỘC cho hệ thống:
+  - Luôn cập nhật `window.__game = { state: "title"|"playing"|"over", score: <number>, started: <bool> }`.
+  - Khi bắt đầu: `parent.postMessage({ type: "start" }, "*")`.
+  - Khi thua: `parent.postMessage({ type: "gameover", score }, "*")`.
+  - Nếu URL có `?autotest=1`: không lỗi khi không có âm thanh; game vẫn chạy bình thường.
 
-## 4. Verify (lặp đến khi sạch)
+## 4. Verify (lặp đến khi PASS, tối đa 12 vòng)
 ```bash
-cd games/<slug>
-godot --headless --import 2>&1 | tee /tmp/import.log
-godot --headless --quit-after 900 2>&1 | tee /tmp/run.log
-grep -E "SCRIPT ERROR|Parse Error|ERROR:" /tmp/import.log /tmp/run.log && echo FAIL || echo PASS
-mkdir -p /tmp/exp && godot --headless --export-release "Web" /tmp/exp/index.html && ls /tmp/exp/index.wasm
+node pipeline/verify.mjs <slug>
 ```
-Sửa mọi lỗi. Tối đa 15 vòng; nếu vẫn lỗi → đơn giản hoá game rồi thử lại.
-Thêm chế độ tự test: nếu có tham số `--autotest` (OS.get_cmdline_user_args) thì bot tự chơi 20 giây rồi `get_tree().quit()`; chạy `godot --headless -- --autotest` và đảm bảo không lỗi.
+Script mở game bằng Chromium thật (desktop + mobile), click/bấm phím, bắt mọi lỗi console, kiểm tra `window.__game`, chụp `cover.png`. Sửa mọi lỗi nó báo. Vẫn FAIL sau 12 vòng → đơn giản hoá game và thử lại.
 
 ## 5. Metadata
 - `games/<slug>/meta.json`:
 ```json
-{"slug":"","title":"","tagline":"","description":"","genre":"","controls":"","date":"YYYY-MM-DD","trend_sources":["url"]}
+{"slug":"","title":"","tagline":"","description":"","genre":"","controls":"","date":"YYYY-MM-DD","mechanic":"","trend_sources":["url"]}
 ```
-- `games/<slug>/cover.svg`: 640x360, minh hoạ gameplay bằng hình khối, có tên game.
+  `description`: 2–3 câu tiếng Anh, tự nhiên, chứa từ khoá thể loại (cho SEO). `tagline` < 60 ký tự.
 - Thêm `{"slug","title","mechanic","date"}` vào cuối `pipeline/history.json`.
