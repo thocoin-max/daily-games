@@ -1,0 +1,15 @@
+{
+  "slug": "bail-the-flood",
+  "title": "Bail the Flood",
+  "tagline": "One cup against a rising storm. Scoop or sink.",
+  "description": "A frantic one-button arcade game: a storm is flooding the valley and you bail it out cup by cup. Click, tap or press Space to scoop — dodge the floating debris that clogs your scoop, chain combos for bigger scoops, and upgrade from a cup to a pump before the rain overflows the lake. A quick, satisfying arcade session about a tiny tool against a huge task.",
+  "genre": "arcade-clicker",
+  "controls": "Click / tap to scoop water. Space or Enter scoops at the cursor. Arrow keys or WASD move the cursor. M mutes. Click, tap or Space to start and replay.",
+  "date": "2026-12-02",
+  "mechanic": "tap-to-bail a rising flood (tiny-tool vs big-task)",
+  "trend_sources": [
+    "https://itch.io/top-sellers/free/html5",
+    "https://kbin.earth/m/freegames@feddit.uk/t/3334746/Itch-Three-vaguely-cleaning-themed-games"
+  ],
+  "verified": true
+}

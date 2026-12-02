@@ -1,3 +1,4 @@
 [
-  {"slug":"egg-heist","title":"Egg Heist","mechanic":"steal-and-escape stealth","date":"2026-12-01"}
+  {"slug":"egg-heist","title":"Egg Heist","mechanic":"steal-and-escape stealth","date":"2026-12-01"},
+  {"slug":"bail-the-flood","title":"Bail the Flood","mechanic":"tap-to-bail a rising flood","date":"2026-12-02"}
 ]

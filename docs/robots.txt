@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thocoin-max.github.io/daily-games/sitemap.xml
