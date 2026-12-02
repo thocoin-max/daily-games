@@ -1,0 +1,65 @@
+{
+  "rotation": ["shooter", "racing", "rpg", "trend"],
+  "genres": {
+    "shooter": {
+      "name_vi": "Bắn súng",
+      "subtypes": [
+        "Auto-shooter sinh tồn (kiểu bullet-heaven): nhân vật tự bắn, người chơi chỉ di chuyển; quái kéo đến theo đợt; nhặt kinh nghiệm, lên cấp chọn 1 trong 3 nâng cấp",
+        "Bắn máy bay dọc màn hình (shmup): kéo ngón tay để di chuyển, tự bắn liên tục; boss mỗi 60 giây; vật phẩm tăng hoả lực",
+        "Twin-stick top-down: di chuyển bằng joystick trái, ngắm/bắn bằng joystick phải (mobile) hoặc WASD + chuột (PC); đấu trường bị thu hẹp",
+        "Phòng thủ tháp pháo: chạm để xoay và bắn pháo đài ở giữa; quái đến từ 4 phía; giữa các đợt mua nâng cấp",
+        "Bắn bia phản xạ: chạm để bắn, đạn nảy vào tường; mỗi màn ít đạn, phá hết mục tiêu để qua màn",
+        "Bắn súng góc nhìn thứ nhất 3D đơn giản (Three.js): hành lang, quái dạng khối, chạm/click để bắn, tự động tiến lên (on-rails)"
+      ],
+      "rules": [
+        "Mobile: joystick ảo xuất hiện ở chỗ ngón tay chạm (floating joystick), bán kính ≥ 60px; mặc định tự bắn để chỉ cần 1 ngón.",
+        "Đạn và quái dùng object pool; tối đa 300 đạn và 150 quái cùng lúc; giữ 60 FPS.",
+        "Phản hồi khi trúng: quái nháy trắng 80ms, bật lùi, số sát thương bay lên, rung màn hình nhẹ.",
+        "Có đợt (wave) rõ ràng, hiển thị 'Wave N'; boss có thanh máu.",
+        "Nâng cấp giữa trận: 3 lựa chọn, mỗi lựa chọn có icon + 1 dòng mô tả song ngữ."
+      ]
+    },
+    "racing": {
+      "name_vi": "Đua xe",
+      "subtypes": [
+        "Đua xe vô tận theo làn: vuốt/chạm trái-phải để đổi làn, né xe ngược chiều, nhặt xu và nitro",
+        "Đua top-down drift: giữ để drift qua khúc cua, thả để chạy thẳng; đua 3 vòng với 3 xe AI; mỗi màn 1 đường đua",
+        "Đua giả 3D kiểu cổ điển (pseudo-3D road như OutRun): đường cong, đồi, giới hạn thời gian, checkpoint cộng giờ",
+        "Đua 3D Three.js đơn giản: đường đua dạng ống, nghiêng trái/phải, né chướng ngại, tốc độ tăng dần",
+        "Leo đồi vật lý: giữ bên phải để tăng ga, bên trái để phanh; cân bằng xe qua địa hình gồ ghề; nâng cấp xe bằng xu",
+        "Đua thuyền/phi thuyền né thiên thạch: nghiêng bằng kéo ngón tay, boost khi bay sát chướng ngại"
+      ],
+      "rules": [
+        "Điều khiển 1 ngón: chạm nửa trái/phải màn hình hoặc vuốt; PC: phím mũi tên/A-D.",
+        "Cảm giác tốc độ: vạch đường chạy nhanh, motion lines, FOV/zoom thay đổi khi nitro, rung nhẹ khi va chạm.",
+        "Xe AI (nếu có) đi theo waypoint, có sai số ngẫu nhiên; người chơi luôn có cơ hội thắng ở màn 1.",
+        "Hiển thị: tốc độ, vị trí (1st/2nd...), vòng, thời gian; minimap nếu là đường đua kín.",
+        "Có tiến trình: mở khoá xe/màu xe hoặc đường đua mới, lưu localStorage."
+      ]
+    },
+    "rpg": {
+      "name_vi": "Nhập vai",
+      "subtypes": [
+        "Roguelite hầm ngục top-down: chạm ô để di chuyển theo lượt, đánh quái khi đi vào nó; mỗi tầng tạo ngẫu nhiên; nhặt đồ tăng chỉ số; xuống 10 tầng",
+        "RPG đánh theo lượt kiểu JRPG mini: tổ đội 3 nhân vật, 4 kỹ năng mỗi người, 5 trận + 1 boss; lên cấp sau mỗi trận",
+        "Idle/clicker RPG: anh hùng tự đánh quái, chạm để đánh thêm; vàng mua trang bị; mỗi 10 màn có boss có giới hạn thời gian",
+        "Deck-builder đánh bài (kiểu Slay the Spire mini): 3 năng lượng/lượt, bài tấn công/phòng thủ, bản đồ 8 nút chọn đường",
+        "Action RPG đơn giản: di chuyển bằng joystick, tự đánh quái gần nhất, kỹ năng hồi chiêu; làng có cửa hàng; 3 khu vực",
+        "Phiêu lưu hội thoại: chọn lựa nhánh, chỉ số (máu/vàng/danh tiếng), sự kiện ngẫu nhiên, 3 kết thúc"
+      ],
+      "rules": [
+        "Lưu tiến trình tự động vào localStorage (try/catch); có nút 'Chơi mới'.",
+        "Chỉ số rõ ràng: HP/ATK/DEF hiển thị bằng thanh + số; sát thương bay lên khi đánh.",
+        "Trang bị/kỹ năng có icon vẽ bằng code và tooltip song ngữ khi chạm giữ.",
+        "Cân bằng: trận đầu chắc thắng; độ khó tăng ~10%/màn; luôn có cách hồi máu.",
+        "Phiên chơi có điểm dừng tự nhiên sau 3–8 phút (hết tầng/hết chương) nhưng có thể chơi tiếp.",
+        "Nội dung (tên quái, vật phẩm, hội thoại) song ngữ, ngắn gọn, có chút hài hước."
+      ]
+    },
+    "trend": {
+      "name_vi": "Theo xu hướng",
+      "subtypes": ["Tự chọn từ pipeline/trends.json"],
+      "rules": []
+    }
+  }
+}

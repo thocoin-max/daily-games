@@ -49,8 +49,26 @@ SOURCES = {
 }
 
 
+def pick_genre():
+    import os
+    cfg = json.loads((OUT.parent / "genres.json").read_text())
+    override = (os.environ.get("GENRE") or "auto").strip().lower()
+    rot = cfg["rotation"]
+    key = override if override in cfg["genres"] else rot[datetime.date.today().toordinal() % len(rot)]
+    hist_path = OUT.parent / "history.json"
+    used = []
+    if hist_path.exists():
+        try:
+            used = [h.get("subtype", "") for h in json.loads(hist_path.read_text())[-12:]]
+        except ValueError:
+            pass
+    g = cfg["genres"][key]
+    fresh = [s for s in g["subtypes"] if s not in used] or g["subtypes"]
+    return {"key": key, "name_vi": g["name_vi"], "subtype_options": fresh, "rules": g["rules"]}
+
+
 def main():
-    result = {"date": datetime.date.today().isoformat(), "sources": {}, "errors": {}}
+    result = {"date": datetime.date.today().isoformat(), "genre_today": pick_genre(), "sources": {}, "errors": {}}
     for name, fn in SOURCES.items():
         try:
             result["sources"][name] = fn()
@@ -58,7 +76,7 @@ def main():
             result["errors"][name] = str(e)[:200]
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1))
     total = sum(len(v) for v in result["sources"].values())
-    print(f"trends: {total} items, errors: {list(result['errors'])}")
+    print(f"genre: {result['genre_today']['key']} | trends: {total} items, errors: {list(result['errors'])}")
 
 
 if __name__ == "__main__":

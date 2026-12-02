@@ -117,6 +117,22 @@ async function run(slug) {
     errors.push("game không rời màn hình title sau khi click/bấm phím");
   }
 
+  // Dễ hiểu: có tutorial, không thua khi đứng yên 12 giây đầu
+  const meta = readMeta(slug) || {};
+  for (const k of ["howto_en", "howto_vi"]) {
+    if (!Array.isArray(meta[k]) || meta[k].length < 2) errors.push(`meta.json thiếu ${k} (3 dòng hướng dẫn)`);
+  }
+  await page.evaluate(() => { try { localStorage.clear(); } catch {} });
+  await page.goto(`${base}/games/${slug}/index.html?autotest=1`, { waitUntil: "load" });
+  await sleep(1000);
+  await page.mouse.click(640, 400);
+  await sleep(600);
+  await page.mouse.click(640, 400);
+  await sleep(12000);
+  const idle = await page.evaluate(() => (window.__game ? { ...window.__game } : null));
+  if (idle && !idle.howto) errors.push("không có tutorial (window.__game.howto chưa = true)");
+  if (idle && idle.state === "over") errors.push("thua trong 12 giây đầu dù chỉ chạm 2 lần — đầu game phải không thể thua");
+
   // Ảnh bìa: reload, vào gameplay rồi chụp
   await page.goto(`${base}/games/${slug}/index.html?autotest=1`, { waitUntil: "load" });
   await sleep(1200);

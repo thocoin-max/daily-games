@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "7 0 * * *" # 09:07 KST
   workflow_dispatch:
+    inputs:
+      genre:
+        description: "The loai (auto = xoay vong)"
+        type: choice
+        default: auto
+        options: [auto, shooter, racing, rpg, trend]
 
 permissions:
   contents: write
@@ -66,6 +72,8 @@ jobs:
           fi
 
       - name: Fetch trends
+        env:
+          GENRE: ${{ inputs.genre || 'auto' }}
         run: python3 pipeline/trends.py
 
       - name: Generate game

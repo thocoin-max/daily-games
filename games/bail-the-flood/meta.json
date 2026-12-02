@@ -11,5 +11,15 @@
     "https://itch.io/top-sellers/free/html5",
     "https://kbin.earth/m/freegames@feddit.uk/t/3334746/Itch-Three-vaguely-cleaning-themed-games"
   ],
-  "verified": true
+  "verified": true,
+  "howto_en": [
+    "👆 Tap the water to scoop",
+    "🎯 Drain the lake to 0%",
+    "⚠️ Avoid brown branches"
+  ],
+  "howto_vi": [
+    "👆 Chạm mặt nước để múc",
+    "🎯 Tát cạn hồ về 0%",
+    "⚠️ Né cành cây màu nâu"
+  ]
 }
