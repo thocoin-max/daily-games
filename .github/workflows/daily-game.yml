@@ -9,7 +9,7 @@ on:
         description: "The loai (auto = xoay vong)"
         type: choice
         default: auto
-        options: [auto, shooter, racing, rpg, trend]
+        options: [auto, shooter, sniper, racing, openworld, rpg, trend]
 
 permissions:
   contents: write

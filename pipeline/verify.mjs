@@ -97,10 +97,14 @@ async function run(slug) {
   page.on("requestfailed", (r) => { if (!r.url().endsWith("favicon.ico")) errors.push(`request failed: ${r.url()}`); });
   page.on("request", (r) => { if (!r.url().startsWith(base) && !r.url().startsWith("data:") && !r.url().startsWith("blob:")) errors.push(`request ngoài: ${r.url()}`); });
 
+  let usesThree = false;
+  page.on("request", (r) => { if (r.url().includes("/vendor/three.module")) usesThree = true; });
   await page.goto(`${base}/games/${slug}/index.html?autotest=1`, { waitUntil: "load", timeout: 30000 });
   await sleep(1500);
   const s1 = await page.evaluate(() => (window.__game ? { ...window.__game } : null));
   if (!s1) errors.push("thiếu window.__game");
+  const webgl = await page.evaluate(() => [...document.querySelectorAll("canvas")].some((c) => { try { return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } }));
+  if (!usesThree || !webgl) errors.push("không phải game 3D: phải import ../../vendor/three.module.min.js và render bằng WebGL");
 
   await page.mouse.click(640, 400);
   await page.keyboard.press("Space");

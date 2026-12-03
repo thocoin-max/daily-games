@@ -1,5 +1,12 @@
 {
-  "rotation": ["shooter", "racing", "rpg", "trend"],
+  "rotation": [
+    "shooter",
+    "sniper",
+    "racing",
+    "openworld",
+    "rpg",
+    "trend"
+  ],
   "genres": {
     "shooter": {
       "name_vi": "Bắn súng",
@@ -58,8 +65,50 @@
     },
     "trend": {
       "name_vi": "Theo xu hướng",
-      "subtypes": ["Tự chọn từ pipeline/trends.json"],
+      "subtypes": [
+        "Tự chọn từ pipeline/trends.json"
+      ],
       "rules": []
+    },
+    "openworld": {
+      "name_vi": "Thế giới mở thành phố",
+      "subtypes": [
+        "Sandbox thành phố top-down (kiểu GTA 1/2): đi bộ, lên/xuống xe bất kỳ, nhiệm vụ giao hàng/chở khách có giờ, mức truy nã 1–3 sao với xe cảnh sát đuổi theo",
+        "Làm thuê kiếm sống: shipper/taxi/sửa xe trong thành phố; mỗi ca 3 phút, kiếm tiền mua xe tốt hơn hoặc nhà; sự kiện bất ngờ hài hước",
+        "Đua đường phố mở: chạy tự do, kích hoạt cuộc đua tại các điểm đánh dấu, né cảnh sát, độ xe bằng tiền thắng",
+        "Trộm xe nghệ thuật (hài, không bạo lực): lấy đúng mẫu xe theo đơn hàng, mang về gara trước khi chủ xe phát hiện",
+        "Thành phố đêm (Three.js low-poly góc nhìn 3/4): lái xe giao pizza, đèn neon, radio tự tổng hợp nhạc bằng WebAudio",
+        "Cảnh sát tuần tra: lái xe cảnh sát, đuổi bắt xe vi phạm, cứu hộ sự cố; điểm uy tín mở khoá xe mới"
+      ],
+      "rules": [
+        "TUYỆT ĐỐI không dùng tên, logo, font, nhân vật, địa danh của Grand Theft Auto/Rockstar hay game có thương hiệu khác; tự đặt tên thành phố và game.",
+        "Không bạo lực máu me với người đi bộ; va chạm làm người đi bộ nhảy tránh hoặc ngã hài hước rồi đứng dậy; nội dung phù hợp mọi lứa tuổi.",
+        "Bản đồ tạo bằng lưới ô (tilemap) bằng code: đường, ngã tư, vỉa hè, toà nhà, công viên; tối thiểu 40x40 ô; camera bám theo người chơi; minimap ở góc.",
+        "Xe AI chạy theo làn và dừng ở ngã tư; người đi bộ đi trên vỉa hè; tối đa 40 xe + 60 người đi bộ, chỉ cập nhật đối tượng gần camera.",
+        "Điều khiển: joystick ảo trái để đi/lái, nút to bên phải (Lên xe / Hành động); PC: WASD + E + Space.",
+        "Nhiệm vụ hiển thị bằng mũi tên chỉ hướng + điểm đánh dấu trên minimap + đồng hồ đếm ngược; nhiệm vụ đầu là hướng dẫn chắc chắn hoàn thành.",
+        "Tiền và tiến trình lưu localStorage; vật lý xe arcade (drift nhẹ, phanh tay)."
+      ]
+    },
+    "sniper": {
+      "name_vi": "Bắn tỉa",
+      "subtypes": [
+        "Bắn tỉa thành phố: nằm trên nóc nhà, tìm mục tiêu robot theo mô tả (áo đỏ, cầm vali) giữa đám đông dân thường robot; bắn nhầm dân thường là thua",
+        "Bắn tỉa đường dài có gió và đạn rơi: chỉnh vạch ngắm theo chỉ báo gió và khoảng cách (200–1200 m), cảnh đạn bay slow-motion ở phát cuối",
+        "Bắn tỉa phòng thủ căn cứ: drone và xe bọc thép đồ chơi tiến đến theo đợt, ngắm bắn điểm yếu phát sáng trước khi chúng tới tường",
+        "Bắn tỉa giải cứu con tin: mục tiêu đứng sau con tin và di chuyển; chờ đúng khoảnh khắc lộ ra; có giới hạn thời gian",
+        "Bắn tỉa mục tiêu di động: tàu hoả, ô tô, thuyền chạy qua; bắn đón đầu; combo khi hạ nhiều mục tiêu liên tiếp",
+        "Bắn tỉa núi tuyết/sa mạc: bản đồ rộng, dùng ống nhòm đánh dấu mục tiêu trước, rồi hạ theo thứ tự để không bị phát hiện"
+      ],
+      "rules": [
+        "Mục tiêu là robot, người máy, drone, xe đồ chơi hoặc ma-nơ-canh; KHÔNG máu, KHÔNG người thật; trúng đạn thì tia lửa điện + văng mảnh + rơi đổ kiểu ragdoll đơn giản.",
+        "Ống ngắm: giữ nút ngắm (hoặc chuột phải) để zoom FOV 60→12, khung ống ngắm tròn, vạch chữ thập có thang mil; tay rung nhẹ (sway) theo sóng sin, giữ nút 'Nín thở' 3 giây để ổn định.",
+        "Đạn có thời gian bay theo khoảng cách; màn sau có gió (mũi tên + km/h) và đạn rơi; hiển thị khoảng cách mục tiêu bằng mét.",
+        "Phát hạ mục tiêu cuối: camera bám theo viên đạn slow-motion 1–2 giây (có thể bỏ qua bằng chạm).",
+        "Mobile: kéo 1 ngón để ngắm, nút to bên phải: [🔭 Ngắm] [🎯 Bắn] [💨 Nín thở]; độ nhạy giảm khi đang zoom.",
+        "Mỗi màn 1–3 mục tiêu, có số đạn giới hạn; xếp hạng sao theo thời gian, độ chính xác, headshot (bắn trúng 'lõi' phát sáng).",
+        "Màn 1 là hướng dẫn: mục tiêu đứng yên, gần (200 m), không gió."
+      ]
     }
   }
 }

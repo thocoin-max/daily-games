@@ -86,7 +86,7 @@ def cover(g):
 
 def genre_key(g):
     t = (g.get("genre") or "").lower()
-    for k, words in (("shooter", ("shoot", "bullet", "shmup")), ("racing", ("rac", "drift", "driv")),
+    for k, words in (("sniper", ("snip",)), ("openworld", ("open", "sandbox", "city")), ("shooter", ("shoot", "bullet", "shmup")), ("racing", ("rac", "drift", "driv")),
                      ("rpg", ("rpg", "roguelite", "roguelike", "dungeon", "deck"))):
         if any(w in t for w in words):
             return k
@@ -94,7 +94,7 @@ def genre_key(g):
 
 
 FILTER = """<div class="bar" id="flt"><button class="btn" data-f="all">All</button><button class="btn alt" data-f="shooter">🔫 Shooter</button>
-<button class="btn alt" data-f="racing">🏎️ Racing</button><button class="btn alt" data-f="rpg">⚔️ RPG</button><button class="btn alt" data-f="other">🎲 Other</button></div>
+<button class="btn alt" data-f="sniper">🎯 Sniper</button><button class="btn alt" data-f="racing">🏎️ Racing</button><button class="btn alt" data-f="openworld">🏙️ Open world</button><button class="btn alt" data-f="rpg">⚔️ RPG</button><button class="btn alt" data-f="other">🎲 Other</button></div>
 <script>document.getElementById('flt').onclick=e=>{const f=e.target.dataset.f;if(!f)return;
 document.querySelectorAll('#flt .btn').forEach(b=>b.className='btn'+(b===e.target?'':' alt'));
 document.querySelectorAll('.grid>.card').forEach(c=>c.style.display=(f==='all'||c.dataset.g===f)?'':'none')}</script>"""

@@ -38,7 +38,13 @@ Chỉ tạo file trong `games/<slug>/` và cập nhật `pipeline/history.json`.
 ## 3. Build (HTML5, JavaScript thuần)
 Tạo `games/<slug>/index.html` + `games/<slug>/game.js` (thêm module nếu cần). Bắt buộc:
 - Không CDN, không request ra ngoài, không file > 500 KB, tổng thư mục < 1 MB.
-- 2D: Canvas 2D. 3D (chỉ khi thật cần): `import * as THREE from "../../vendor/three.module.min.js"` (`<script type="module">`).
+- MỌI GAME ĐỀU LÀ 3D bằng Three.js: `import * as THREE from "../../vendor/three.module.min.js"` trong `<script type="module">`. Không dùng Canvas 2D cho gameplay (chỉ được dùng HTML/CSS hoặc canvas 2D cho HUD/minimap).
+  - Kiểu nào trong `subtype_options` mô tả 2D thì làm phiên bản 3D: camera nghiêng 3/4, top-down 3D, hoặc góc nhìn sau lưng/thứ nhất.
+  - Phong cách low-poly flat-shaded: hình khối Three.js (Box/Cylinder/Cone/Icosahedron/Torus), `MeshStandardMaterial` hoặc `MeshLambertMaterial` với `flatShading: true`, bảng màu 5–6 màu hài hoà, sương mù (`scene.fog`) che xa, gradient trời.
+  - Ánh sáng: 1 `HemisphereLight` + 1 `DirectionalLight`; bóng đổ chỉ cho nhân vật chính (shadow map 1024) hoặc bóng giả bằng đĩa tối dưới vật thể.
+  - Hiệu năng cho điện thoại: `renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))`, `antialias` chỉ khi pixelRatio < 2, dùng `InstancedMesh` cho vật thể lặp (cây, toà nhà, đạn, quái), tái dùng geometry/material, < 150 draw call, giữ 60 FPS.
+  - Hiệu ứng: particle bằng `Points` hoặc InstancedMesh nhỏ, camera shake, tween camera, hit-flash bằng `emissive`.
+  - Xử lý `resize` (cập nhật camera.aspect + renderer.setSize) và `webglcontextlost`.
 - Art bằng code (hình khối, gradient, particle); âm thanh bằng WebAudio tổng hợp, chỉ khởi tạo sau thao tác đầu tiên.
 - Canvas full khung, responsive theo `resize`, nhân `devicePixelRatio` (tối đa 2), không cuộn trang, `touch-action:none`.
 - Màn hình: Title → Playing → Game over (hiện điểm, kỷ lục, nút/Space/chạm để chơi lại).
