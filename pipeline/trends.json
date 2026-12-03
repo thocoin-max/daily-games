@@ -1,30 +1,67 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "genre_today": {
-  "key": "shooter",
-  "name_vi": "Bắn súng",
+  "key": "sniper",
+  "name_vi": "Bắn tỉa",
   "subtype_options": [
-   "Auto-shooter sinh tồn (kiểu bullet-heaven): nhân vật tự bắn, người chơi chỉ di chuyển; quái kéo đến theo đợt; nhặt kinh nghiệm, lên cấp chọn 1 trong 3 nâng cấp",
-   "Bắn máy bay dọc màn hình (shmup): kéo ngón tay để di chuyển, tự bắn liên tục; boss mỗi 60 giây; vật phẩm tăng hoả lực",
-   "Twin-stick top-down: di chuyển bằng joystick trái, ngắm/bắn bằng joystick phải (mobile) hoặc WASD + chuột (PC); đấu trường bị thu hẹp",
-   "Phòng thủ tháp pháo: chạm để xoay và bắn pháo đài ở giữa; quái đến từ 4 phía; giữa các đợt mua nâng cấp",
-   "Bắn bia phản xạ: chạm để bắn, đạn nảy vào tường; mỗi màn ít đạn, phá hết mục tiêu để qua màn",
-   "Bắn súng góc nhìn thứ nhất 3D đơn giản (Three.js): hành lang, quái dạng khối, chạm/click để bắn, tự động tiến lên (on-rails)"
+   "Bắn tỉa thành phố: nằm trên nóc nhà, tìm mục tiêu robot theo mô tả (áo đỏ, cầm vali) giữa đám đông dân thường robot; bắn nhầm dân thường là thua",
+   "Bắn tỉa đường dài có gió và đạn rơi: chỉnh vạch ngắm theo chỉ báo gió và khoảng cách (200–1200 m), cảnh đạn bay slow-motion ở phát cuối",
+   "Bắn tỉa phòng thủ căn cứ: drone và xe bọc thép đồ chơi tiến đến theo đợt, ngắm bắn điểm yếu phát sáng trước khi chúng tới tường",
+   "Bắn tỉa giải cứu con tin: mục tiêu đứng sau con tin và di chuyển; chờ đúng khoảnh khắc lộ ra; có giới hạn thời gian",
+   "Bắn tỉa mục tiêu di động: tàu hoả, ô tô, thuyền chạy qua; bắn đón đầu; combo khi hạ nhiều mục tiêu liên tiếp",
+   "Bắn tỉa núi tuyết/sa mạc: bản đồ rộng, dùng ống nhòm đánh dấu mục tiêu trước, rồi hạ theo thứ tự để không bị phát hiện"
   ],
   "rules": [
-   "Mobile: joystick ảo xuất hiện ở chỗ ngón tay chạm (floating joystick), bán kính ≥ 60px; mặc định tự bắn để chỉ cần 1 ngón.",
-   "Đạn và quái dùng object pool; tối đa 300 đạn và 150 quái cùng lúc; giữ 60 FPS.",
-   "Phản hồi khi trúng: quái nháy trắng 80ms, bật lùi, số sát thương bay lên, rung màn hình nhẹ.",
-   "Có đợt (wave) rõ ràng, hiển thị 'Wave N'; boss có thanh máu.",
-   "Nâng cấp giữa trận: 3 lựa chọn, mỗi lựa chọn có icon + 1 dòng mô tả song ngữ."
+   "Mục tiêu là robot, người máy, drone, xe đồ chơi hoặc ma-nơ-canh; KHÔNG máu, KHÔNG người thật; trúng đạn thì tia lửa điện + văng mảnh + rơi đổ kiểu ragdoll đơn giản.",
+   "Ống ngắm: giữ nút ngắm (hoặc chuột phải) để zoom FOV 60→12, khung ống ngắm tròn, vạch chữ thập có thang mil; tay rung nhẹ (sway) theo sóng sin, giữ nút 'Nín thở' 3 giây để ổn định.",
+   "Đạn có thời gian bay theo khoảng cách; màn sau có gió (mũi tên + km/h) và đạn rơi; hiển thị khoảng cách mục tiêu bằng mét.",
+   "Phát hạ mục tiêu cuối: camera bám theo viên đạn slow-motion 1–2 giây (có thể bỏ qua bằng chạm).",
+   "Mobile: kéo 1 ngón để ngắm, nút to bên phải: [🔭 Ngắm] [🎯 Bắn] [💨 Nín thở]; độ nhạy giảm khi đang zoom.",
+   "Mỗi màn 1–3 mục tiêu, có số đạn giới hạn; xếp hạng sao theo thời gian, độ chính xác, headshot (bắn trúng 'lõi' phát sáng).",
+   "Màn 1 là hướng dẫn: mục tiêu đứng yên, gần (200 m), không gió."
   ]
  },
  "sources": {
   "itch_new_popular_html5": [
    {
+    "title": "Every Last Grain",
+    "blurb": "",
+    "genre": "Simulation"
+   },
+   {
     "title": "Dating Killmulator 2",
     "blurb": "",
     "genre": "Visual Novel"
+   },
+   {
+    "title": "Take care of SMC (REMASTERED)",
+    "blurb": "",
+    "genre": "Simulation"
+   },
+   {
+    "title": "Pabili po!",
+    "blurb": "",
+    "genre": "Educational"
+   },
+   {
+    "title": "World Driving",
+    "blurb": "",
+    "genre": "Simulation"
+   },
+   {
+    "title": "Petal Quest",
+    "blurb": "",
+    "genre": "Adventure"
+   },
+   {
+    "title": "Nomad Idle 2",
+    "blurb": "",
+    "genre": "Action"
+   },
+   {
+    "title": "Cycle of the First Dawn",
+    "blurb": "",
+    "genre": "Role Playing"
    },
    {
     "title": "Kirby ~ Soft & Wet",
@@ -37,74 +74,74 @@
     "genre": "Simulation"
    },
    {
+    "title": "5秒で出ろ。",
+    "blurb": "",
+    "genre": "Action"
+   },
+   {
     "title": "Fellow Traveler",
     "blurb": "",
     "genre": "Interactive Fiction"
    },
    {
-    "title": "CHAIR Champions 0.4.2.0 Xmas Edition 🎄",
-    "blurb": "",
-    "genre": "Racing"
-   },
-   {
-    "title": "Let-Me-Be-Inside",
-    "blurb": "",
-    "genre": "Puzzle"
-   },
-   {
-    "title": "Lost Warden",
+    "title": "Iron Rush",
     "blurb": "",
     "genre": "Action"
    },
    {
-    "title": "Wolf Blaze Test",
+    "title": "Dạ",
+    "blurb": "",
+    "genre": "Racing"
+   },
+   {
+    "title": "CHAIR Champions 0.4.2.1 Xmas Edition 🎄",
     "blurb": "",
     "genre": "Platformer"
    },
    {
     "title": "Prism Planet",
     "blurb": "",
+    "genre": "Puzzle"
+   },
+   {
+    "title": "Let-Me-Be-Inside",
+    "blurb": "",
+    "genre": "Simulation"
+   },
+   {
+    "title": "AIdle",
+    "blurb": "",
+    "genre": "Puzzle"
+   },
+   {
+    "title": "Eyewitless",
+    "blurb": "",
+    "genre": "Simulation"
+   },
+   {
+    "title": "Empty the ocean",
+    "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "SCRACCHEN",
-    "blurb": "",
-    "genre": "Visual Novel"
-   },
-   {
-    "title": "I'll stay in this Time Loop until I get the Perfect Prom Night!",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "Herd Chef!",
     "blurb": "",
     "genre": "Simulation"
    },
    {
     "title": "A Thousand Monkeys",
     "blurb": "",
-    "genre": "Platformer"
+    "genre": "Visual Novel"
    },
    {
-    "title": "Billion Dollar Eggs DEMO",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "Camilla Pierce Vs the Golden Eyed Girls",
+    "title": "Viral Obsession (16+)",
     "blurb": "",
     "genre": "Action"
    },
    {
-    "title": "After Party (v0.99)",
+    "title": "Lost Warden",
     "blurb": "",
     "genre": "Simulation"
-   },
-   {
-    "title": "Felisomnia: Behind a Cat's Eyes",
-    "blurb": "",
-    "genre": "Visual Novel"
    },
    {
     "title": "Dead Air Radio Idle",
@@ -112,92 +149,57 @@
     "genre": "Simulation"
    },
    {
-    "title": "Viral Obsession (16+)",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "Evilgrave: Ledger",
-    "blurb": "",
-    "genre": "Puzzle"
-   },
-   {
     "title": "GOLD EMPIRE",
     "blurb": "",
-    "genre": "Interactive Fiction"
+    "genre": "Simulation"
    },
    {
-    "title": "Santa drop-off/サンタは置き配中",
+    "title": "Headwater - Demo",
     "blurb": "",
-    "genre": "Visual Novel"
+    "genre": "Adventure"
    },
    {
-    "title": "A Seikret to Keep",
-    "blurb": "",
-    "genre": "Visual Novel"
-   },
-   {
-    "title": "The Wormchelor: A Dating Show for Worms",
+    "title": "Wolf Blaze Test",
     "blurb": "",
     "genre": "Simulation"
    },
    {
-    "title": "DEMONETTES",
-    "blurb": "",
-    "genre": "Action"
-   },
-   {
-    "title": "Snow Day",
-    "blurb": "",
-    "genre": "Strategy"
-   },
-   {
-    "title": "Orbrix",
+    "title": "Fox Rider Demo",
     "blurb": "",
     "genre": "Simulation"
    },
    {
-    "title": "Lichen",
-    "blurb": "",
-    "genre": "Action"
-   },
-   {
-    "title": "Needy Streamer Transformation",
-    "blurb": "",
-    "genre": "Interactive Fiction"
-   },
-   {
-    "title": "IncreDragon",
+    "title": "Pencil Curls",
     "blurb": "",
     "genre": "Simulation"
    },
    {
-    "title": "Sleepwalking at the Grey Pines Hotel",
+    "title": "The Pixels are Alive!",
     "blurb": "",
     "genre": "Simulation"
    },
    {
-    "title": "Lights On: Zombie Incremental",
-    "blurb": "",
-    "genre": "Puzzle"
-   },
-   {
-    "title": "Global Football Manager 2026-2027",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "A Duckling's Journey Home",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "Asteroidle",
+    "title": "L’Horloger – Watchmaker Idle",
     "blurb": "",
     "genre": ""
    },
    {
-    "title": "Substrate Zero",
+    "title": "Hyphinity",
+    "blurb": "",
+    "genre": ""
+   },
+   {
+    "title": "Solar Express",
+    "blurb": "",
+    "genre": ""
+   },
+   {
+    "title": "Billion Dollar Eggs DEMO",
+    "blurb": "",
+    "genre": ""
+   },
+   {
+    "title": "CIRCUIT FACTORY",
     "blurb": "",
     "genre": ""
    }
@@ -205,181 +207,181 @@
   "itch_top_sellers_html5": [
    {
     "title": "Of The World",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "Move the Mountain with a Spoon",
-    "blurb": "",
+    "blurb": "Gore ragdoll sandbox: shoot, saw and dismember dummies with X-ray anatomy. Play in your browser or download.",
     "genre": "Simulation"
    },
    {
     "title": "Flopbox – Gore Ragdoll Physics Sandbox",
-    "blurb": "",
+    "blurb": "56 million litres of mountain. One teaspoon. Move it.",
+    "genre": "Simulation"
+   },
+   {
+    "title": "Move the Mountain with a Spoon",
+    "blurb": "18+ Yandere",
     "genre": "Visual Novel"
    },
    {
     "title": "The Freak Circus",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "Sprout Valley",
-    "blurb": "",
+    "blurb": "Build military equipment and watch how they change the world!",
     "genre": "Simulation"
    },
    {
     "title": "The Manufacturer: Arms and Industry",
-    "blurb": "",
+    "blurb": "A simple casual game about harvesting and gathering resources",
+    "genre": "Simulation"
+   },
+   {
+    "title": "Sprout Valley",
+    "blurb": "Nonogram Exploration Adventure",
     "genre": "Puzzle"
    },
    {
     "title": "Taiyaki Fabulous Test Kitchen",
-    "blurb": "",
-    "genre": "Strategy"
-   },
-   {
-    "title": "Prairie Fire: Socialist Strategy Game",
-    "blurb": "",
+    "blurb": "The coolest rhythm game",
     "genre": "Rhythm"
    },
    {
     "title": "Friday Night Funkin'",
-    "blurb": "",
+    "blurb": "An anatomy and physics sandbox. Every bullet is tracked through skin, muscle, bone and organ.",
     "genre": "Simulation"
    },
    {
     "title": "Trauma lab",
-    "blurb": "",
+    "blurb": "Lead a protracted people's war against a semi-feudal dictatorship. Then, forge a new path. For the workers!",
+    "genre": "Strategy"
+   },
+   {
+    "title": "Prairie Fire: Socialist Strategy Game",
+    "blurb": "Bounce and become PRISMATIC (PICO-8).",
+    "genre": "Platformer"
+   },
+   {
+    "title": "Prism Planet",
+    "blurb": "A horror point-and-click game made with 30% nostalgia, and 70% sass.",
     "genre": "Action"
    },
    {
     "title": "[FULL] DECOGEAR DIMENSIONS",
-    "blurb": "",
-    "genre": "Adventure"
-   },
-   {
-    "title": "The World Is Doomed Unless I Can Raise My Power Level to 1,000,000 and Confront the Demon Lord",
-    "blurb": "",
+    "blurb": "Physics boxing where every punch is a real collision.",
     "genre": "Adventure"
    },
    {
     "title": "Batty Zabella",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "Booster Pack Heroes",
-    "blurb": "",
-    "genre": "Puzzle"
-   },
-   {
-    "title": "Taiyaki Fabulous Museum of Fish",
-    "blurb": "",
-    "genre": "Educational"
-   },
-   {
-    "title": "Visualize 6502",
-    "blurb": "",
+    "blurb": "A mii maker inspired character creator with religious theme",
     "genre": "Fighting"
    },
    {
     "title": "Undercard Physics Boxing",
-    "blurb": "",
-    "genre": "Educational"
-   },
-   {
-    "title": "Sinner Maker (demo)",
-    "blurb": "",
-    "genre": "Platformer"
-   },
-   {
-    "title": "Visualize 680x0",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "Prism Planet",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "Evolution",
-    "blurb": "",
-    "genre": "Visual Novel"
-   },
-   {
-    "title": "After Party (v0.99)",
-    "blurb": "",
-    "genre": "Simulation"
-   },
-   {
-    "title": "OVERD0SE",
-    "blurb": "",
+    "blurb": "An incremental game where you open booster packs full of heroes to fight hordes of monsters",
     "genre": "Adventure"
    },
    {
-    "title": "Alt+F4",
-    "blurb": "",
-    "genre": "Strategy"
-   },
-   {
-    "title": "Traumatarium: Penitent",
-    "blurb": "",
-    "genre": "Visual Novel"
-   },
-   {
-    "title": "PokéPath TD",
-    "blurb": "",
+    "title": "The World Is Doomed Unless I Can Raise My Power Level to 1,000,000 and Confront the Demon Lord",
+    "blurb": "A bouncy little platformer. Jump, double-jump and bounce a cheerful jelly-star across 3 pastel worlds.",
     "genre": "Simulation"
    },
    {
-    "title": "Stay With Me",
-    "blurb": "",
-    "genre": "Simulation"
+    "title": "Sinner Maker (demo)",
+    "blurb": "Nonogram Exploration Adventure",
+    "genre": "Platformer"
    },
    {
-    "title": "One More Route - TransportIt!",
-    "blurb": "",
+    "title": "Booster Pack Heroes",
+    "blurb": "Create creatures and let them evolve to see how they master various tasks.",
     "genre": "Puzzle"
    },
    {
-    "title": "Drain The Lake with a Spoon",
-    "blurb": "",
-    "genre": "Visual Novel"
+    "title": "Glimmer Hop",
+    "blurb": "Watch every byte move: 100 animated, interactive 6502 lessons — stack, JSR/RTS, flags, branches, C64/NES/Atari 2600.",
+    "genre": "Simulation"
    },
    {
-    "title": "Robot Heist",
-    "blurb": "",
+    "title": "Taiyaki Fabulous Museum of Fish",
+    "blurb": "Rule a world. Romance your angels. Devour your gods.",
+    "genre": "Educational"
+   },
+   {
+    "title": "Evolution",
+    "blurb": "OpenTTD and TransportFever inspired transport tycoon simulator / manager.",
+    "genre": "Role Playing"
+   },
+   {
+    "title": "Visualize 6502",
+    "blurb": "72 million litres. One teaspoon. Empty Bottomless Lake and find what's down there.",
+    "genre": "Simulation"
+   },
+   {
+    "title": "GodsEater",
+    "blurb": "Watch the Motorola 68000 move every byte — 100 animated lessons, then the Amiga's Copper, Blitter and sprites.",
+    "genre": "Simulation"
+   },
+   {
+    "title": "One More Route",
+    "blurb": "A cozy first-person balloon game: pop, stomp, squeeze and sit your way through the mess the party left behind.",
+    "genre": "Educational"
+   },
+   {
+    "title": "Drain The Lake with a Spoon",
+    "blurb": "Stack monsters into delightful combos.",
+    "genre": "Simulation"
+   },
+   {
+    "title": "Visualize 680x0",
+    "blurb": "Build logical proofs from simple rules",
     "genre": "Strategy"
    },
    {
-    "title": "The Year After",
-    "blurb": "",
+    "title": "After Party (v0.99)",
+    "blurb": "You installed FREE_RAM_DOUBLER.exe. Now the windows won't stop.",
     "genre": "Puzzle"
    },
    {
     "title": "Solitomb",
-    "blurb": "",
-    "genre": "Platformer"
+    "blurb": "Pokémon Tower Defense",
+    "genre": "Simulation"
    },
    {
     "title": "Deductum",
-    "blurb": "",
-    "genre": "Card Game"
+    "blurb": "Side effects may vary.",
+    "genre": "Strategy"
+   },
+   {
+    "title": "Alt+F4",
+    "blurb": "Build (or rebuild) your Tiny Death Star like it's 2014!",
+    "genre": "Visual Novel"
+   },
+   {
+    "title": "PokéPath TD",
+    "blurb": "Lightseeker is a gameboy retro game that runs in the original hardware and got 3rd place in graphics in GBCompo2023!",
+    "genre": "Adventure"
+   },
+   {
+    "title": "OVERD0SE",
+    "blurb": "Master the dungeons while staying alive  in search of penitence.",
+    "genre": "Simulation"
    },
    {
     "title": "TDS64 - A Tiny Death Star x64 Remake",
+    "blurb": "A Roguelike-Pinball Deckbuilder",
+    "genre": "Adventure"
+   },
+   {
+    "title": "Lightseeker",
+    "blurb": "",
+    "genre": "Action"
+   },
+   {
+    "title": "GOLD EMPIRE",
     "blurb": "",
     "genre": ""
    },
    {
-    "title": "Goudall",
+    "title": "Traumatarium: Penitent",
     "blurb": "",
     "genre": ""
    },
    {
-    "title": "From Rust To Ash",
+    "title": "Cult of PiN",
     "blurb": "",
     "genre": ""
    }
@@ -387,181 +389,181 @@
   "itch_featured_html5": [
    {
     "title": "Sprout Valley",
-    "blurb": "",
+    "blurb": "A simple casual game about harvesting and gathering resources",
     "genre": "Simulation"
    },
    {
-    "title": "Friday Night Funkin'",
-    "blurb": "",
-    "genre": "Rhythm"
-   },
-   {
     "title": "Moss Moss",
-    "blurb": "",
+    "blurb": "Moss the world and find secrets (PICO-8).",
     "genre": "Platformer"
    },
    {
+    "title": "Friday Night Funkin'",
+    "blurb": "The coolest rhythm game",
+    "genre": "Rhythm"
+   },
+   {
     "title": "Solitomb",
-    "blurb": "",
+    "blurb": "Stack monsters into delightful combos.",
     "genre": "Strategy"
    },
    {
     "title": "Batty Zabella",
-    "blurb": "",
+    "blurb": "A horror point-and-click game made with 30% nostalgia, and 70% sass.",
     "genre": "Adventure"
    },
    {
     "title": "an average day at the cat cafe",
-    "blurb": "",
+    "blurb": "Serve quirky customers as the days pass by~ How long can you keep the cafe open?",
     "genre": "Simulation"
    },
    {
-    "title": "Dank Tomb",
-    "blurb": "",
-    "genre": "Adventure"
-   },
-   {
     "title": "Dragonsweeper",
-    "blurb": "",
+    "blurb": "A roguelike minesweeper adventure",
     "genre": "Puzzle"
    },
    {
-    "title": "Adventures With Anxiety!",
-    "blurb": "",
-    "genre": "Visual Novel"
-   },
-   {
     "title": "SYNTAXIA",
-    "blurb": "",
+    "blurb": "A cozy horror game about bending reality.",
     "genre": "Adventure"
    },
    {
     "title": "Prerolled",
-    "blurb": "",
+    "blurb": "Make crazy money selling silly dice in your cozy shop!!",
     "genre": "Strategy"
    },
    {
-    "title": "Sort the Court!",
-    "blurb": "",
-    "genre": "Simulation"
+    "title": "Dank Tomb",
+    "blurb": "Solve puzzles in dimly lit corridors and uncover the story of an ancient king gone mad.",
+    "genre": "Adventure"
    },
    {
     "title": "Die in the Dungeon CLASSIC",
-    "blurb": "",
+    "blurb": "A turn-based, deck-building roguelite focused on dice combinations!",
     "genre": "Card Game"
    },
    {
-    "title": "First Kiss at a Spooky Soiree",
-    "blurb": "",
-    "genre": "Visual Novel"
-   },
-   {
-    "title": "Family",
-    "blurb": "",
-    "genre": "Puzzle"
-   },
-   {
     "title": "A Dance of Fire and Ice",
-    "blurb": "",
+    "blurb": "Keep your focus as you guide two orbiting planets along a winding path without breaking their perfect equilibrium.",
     "genre": "Rhythm"
    },
    {
-    "title": "Combo Pool",
-    "blurb": "",
+    "title": "Family",
+    "blurb": "A detective game of musical genealogy",
     "genre": "Puzzle"
    },
    {
-    "title": "Goodboy Galaxy DEMO",
-    "blurb": "",
-    "genre": "Platformer"
+    "title": "First Kiss at a Spooky Soiree",
+    "blurb": "a light halloween-themed romance story",
+    "genre": "Visual Novel"
+   },
+   {
+    "title": "Combo Pool",
+    "blurb": "A game about colliding and merging balls",
+    "genre": "Puzzle"
+   },
+   {
+    "title": "Sort the Court!",
+    "blurb": "Give your decree in simple yes or no answers, and help the kingdom grow!",
+    "genre": "Simulation"
+   },
+   {
+    "title": "Adventures With Anxiety!",
+    "blurb": "An interactive story about anxiety. You play *as* the anxiety",
+    "genre": "Visual Novel"
    },
    {
     "title": "Slipways Classic",
-    "blurb": "",
+    "blurb": "Build a vast interstellar empire in 30 minutes flat.",
     "genre": "Strategy"
    },
    {
-    "title": "Conservation of Bass",
-    "blurb": "",
-    "genre": "Puzzle"
+    "title": "Goodboy Galaxy DEMO",
+    "blurb": "Exploration platform game for Game Boy Advance (and more!)",
+    "genre": "Platformer"
    },
    {
-    "title": "Rulehouse",
-    "blurb": "",
+    "title": "The Year After",
+    "blurb": "A game about life, love, loss and time",
+    "genre": "Visual Novel"
+   },
+   {
+    "title": "Infinimoes",
+    "blurb": "A space filling puzzle game with polyominoes.",
     "genre": "Puzzle"
    },
    {
     "title": "CELESTE Classic",
-    "blurb": "",
+    "blurb": "Climb a mountain",
     "genre": "Platformer"
    },
    {
-    "title": "Infinimoes",
-    "blurb": "",
-    "genre": "Puzzle"
-   },
-   {
-    "title": "Ruadine",
-    "blurb": "",
-    "genre": "Adventure"
-   },
-   {
-    "title": "The Year After",
-    "blurb": "",
-    "genre": "Visual Novel"
+    "title": "Terra - A Terraria Demake",
+    "blurb": "A demake of Terraria, in PICO-8!",
+    "genre": "Action"
    },
    {
     "title": "Dungeonbound",
-    "blurb": "",
+    "blurb": "An incremental roguelite dungeon crawler, where you craft items, defeat various enemies and dungeons",
     "genre": "Adventure"
    },
    {
-    "title": "Terra - A Terraria Demake",
+    "title": "Idlecraft",
+    "blurb": "A cozy Voxel-themed idle incremental. Hover to mine, upgrade, repeat.",
+    "genre": "Action"
+   },
+   {
+    "title": "Frogfall",
+    "blurb": "falls and flies!",
+    "genre": "Platformer"
+   },
+   {
+    "title": "Of The World",
+    "blurb": "Think you know chess? Forget some of that. Rulehouse is a pawn chess adventure where every stage rewrites the game.",
+    "genre": "Puzzle"
+   },
+   {
+    "title": "Rulehouse",
+    "blurb": "Roguelite broken build simulator. Shoot down hordes of monsters to stay alive for 10 minutes.",
+    "genre": "Action"
+   },
+   {
+    "title": "10 Minutes Till Dawn",
+    "blurb": "A dungeon crawler with a unique combat system.",
+    "genre": "Adventure"
+   },
+   {
+    "title": "Ruadine",
+    "blurb": "A short but polished platformer.",
+    "genre": "Platformer"
+   },
+   {
+    "title": "To a Starling",
+    "blurb": "Mess with the Flock, you get the Glock",
+    "genre": "Platformer"
+   },
+   {
+    "title": "Alpine",
+    "blurb": "A Roguelike-Pinball Deckbuilder",
+    "genre": "Shooter"
+   },
+   {
+    "title": "Birds With Guns",
+    "blurb": "A door-picking, lock-picking puzzler",
+    "genre": "Action"
+   },
+   {
+    "title": "[FULL] DECOGEAR DIMENSIONS",
     "blurb": "",
     "genre": "Action"
    },
    {
     "title": "Cult of PiN",
     "blurb": "",
-    "genre": "Action"
+    "genre": "Puzzle"
    },
    {
-    "title": "Of The World",
-    "blurb": "",
-    "genre": "Action"
-   },
-   {
-    "title": "Idlecraft",
-    "blurb": "",
-    "genre": "Platformer"
-   },
-   {
-    "title": "Frogfall",
-    "blurb": "",
-    "genre": "Action"
-   },
-   {
-    "title": "Vampire Survivors",
-    "blurb": "",
-    "genre": "Platformer"
-   },
-   {
-    "title": "To a Starling",
-    "blurb": "",
-    "genre": "Role Playing"
-   },
-   {
-    "title": "FARA",
-    "blurb": "",
-    "genre": "Card Game"
-   },
-   {
-    "title": "Shogun Showdown - Alpha",
-    "blurb": "",
-    "genre": "Shooter"
-   },
-   {
-    "title": "Birds With Guns",
+    "title": "Lockpicks-11",
     "blurb": "",
     "genre": ""
    }

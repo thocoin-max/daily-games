@@ -1,0 +1,25 @@
+{
+  "slug": "rooftop-deadeye",
+  "title": "Rooftop Deadeye",
+  "tagline": "One shot. Find the red robot. Don't hit civilians.",
+  "description": "Rooftop Deadeye is a low-poly 3D sniper game set on a city rooftop at dusk. Scan the plaza below, pick out the target robot by its red body and briefcase, then zoom through your scope, hold your breath to stop the sway and take the shot. As rounds escalate you must compensate for wind and bullet drop — and never hit a civilian robot.",
+  "genre": "Sniper",
+  "controls": "Drag / mouse / WASD to aim. Click or tap to shoot. Hold right-click (or the zoom button) to scope in, hold Shift (or the breath button) to steady your sway. Space or Enter to start and replay. M mutes.",
+  "date": "2026-12-03",
+  "mechanic": "identify-and-snipe: find the red robot among civilians, scope zoom + sway/breath control, wind & bullet-drop compensation, limited ammo",
+  "trend_sources": [
+    "https://itch.io/games/genre-shooter/top-sellers/free/platform-web",
+    "https://itch.io/top-sellers/free/html5"
+  ],
+  "howto_en": [
+    "👆 Aim, then tap the red robot to shoot",
+    "🎯 Hit the glowing core for a bonus",
+    "⚠️ Never shoot a civilian robot"
+  ],
+  "howto_vi": [
+    "👆 Ngắm rồi chạm robot đỏ để bắn",
+    "🎯 Trúng lõi sáng để được thưởng",
+    "⚠️ Đừng bắn trúng robot dân thường"
+  ],
+  "verified": true
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b2440">
+<title>Rooftop Deadeye</title>
+<style>
+  :root {
+    --ink: #0b1020;
+    --panel: rgba(11, 16, 32, 0.72);
+    --accent: #ffd166;
+    --red: #e0524d;
+    --text: #f2f4fb;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #1b2440;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
+    user-select: none; -webkit-user-select: none; touch-action: none; }
+  canvas#game { display: block; position: fixed; inset: 0; touch-action: none; }
+
+  #flash { position: fixed; inset: 0; pointer-events: none; background: #fff; opacity: 0; z-index: 40; }
+
+  /* ---- crosshair (always during play) ---- */
+  #crosshair { position: fixed; left: 50%; top: 50%; width: 0; height: 0; z-index: 30; pointer-events: none; }
+  #crosshair .dot { position: absolute; width: 8px; height: 8px; left: -4px; top: -4px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px rgba(0,0,0,0.6); }
+  #crosshair .h { position: absolute; left: -14px; top: -1px; width: 28px; height: 2px; background: rgba(255,255,255,0.85); box-shadow: 0 0 3px rgba(0,0,0,0.7); }
+  #crosshair .v { position: absolute; left: -1px; top: -14px; width: 2px; height: 28px; background: rgba(255,255,255,0.85); box-shadow: 0 0 3px rgba(0,0,0,0.7); }
+
+  /* ---- scope vignette (zoomed) ---- */
+  #scope { position: fixed; inset: 0; z-index: 31; pointer-events: none; opacity: 0; transition: opacity 0.12s ease;
+    background: radial-gradient(circle at 50% 50%, transparent 0%, transparent 34%, rgba(0,0,0,0.9) 60%, #000 100%); }
+  #scope.on { opacity: 1; }
+  #reticle { position: fixed; left: 50%; top: 50%; width: 0; height: 0; z-index: 32; pointer-events: none; opacity: 0; transition: opacity 0.12s ease; }
+  #reticle.on { opacity: 1; }
+
+  /* ---- HUD ---- */
+  #hud { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+  #topbar { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .chip { background: var(--panel); border-radius: 10px; padding: 7px 12px; font-weight: 700; font-size: 15px;
+    line-height: 1; color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.35); white-space: nowrap; }
+  .chip b { color: var(--accent); }
+  .chip.red b { color: #ff8a85; }
+  #muteBtn { position: absolute; top: 12px; right: 12px; width: 52px; height: 52px; z-index: 34; pointer-events: auto;
+    background: var(--panel); border: 1px solid rgba(255,255,255,0.18); border-radius: 50%; font-size: 24px; color: var(--text); cursor: pointer; }
+
+  #wind { position: absolute; top: 64px; left: 10px; display: none; align-items: center; gap: 8px;
+    background: var(--panel); border-radius: 10px; padding: 8px 12px; font-size: 15px; font-weight: 700; }
+  #wind .arrow { font-size: 22px; color: var(--accent); }
+  #dist { position: absolute; bottom: 86px; left: 10px; background: var(--panel); border-radius: 10px; padding: 8px 12px;
+    font-size: 15px; font-weight: 700; }
+  #dist b { color: var(--accent); }
+
+  #legend { position: absolute; top: 64px; right: 10px; display: flex; align-items: center; gap: 8px;
+    background: var(--panel); border-radius: 10px; padding: 7px 12px; font-size: 14px; font-weight: 700; }
+  #legend svg { display: block; }
+
+  /* ---- mobile controls ---- */
+  #controls { position: fixed; right: 12px; bottom: 16px; z-index: 33; display: flex; flex-direction: column; gap: 12px; }
+  .ctl { width: 76px; height: 76px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25);
+    background: var(--panel); color: var(--text); font-size: 30px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: none; }
+  .ctl:active, .ctl.hold { background: rgba(224, 82, 77, 0.75); }
+  .ctl.fire { background: rgba(224, 82, 77, 0.85); border-color: #ffb0ac; }
+  @media (hover: hover) and (pointer: fine) { #controls { display: none; } }
+
+  /* ---- overlays ---- */
+  .overlay { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 20px; background: radial-gradient(circle at 50% 30%, rgba(27,36,64,0.55), rgba(8,11,22,0.86)); }
+  .hidden { display: none !important; }
+  h1.title { font-size: clamp(40px, 9vw, 84px); margin: 0; letter-spacing: 2px; color: #fff;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+  .tagline { font-size: clamp(17px, 3.4vw, 26px); margin: 12px 0 0; color: var(--accent); font-weight: 600; }
+  .big { font-size: clamp(22px, 4.5vw, 38px); font-weight: 800; margin: 14px 0; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,0.7); }
+  .hint { font-size: clamp(15px, 3vw, 22px); margin: 8px 0; color: #dde3f2; }
+  .hint.controls { font-size: clamp(12px, 2.4vw, 16px); color: #9fb0d0; max-width: 640px; line-height: 1.5; }
+  .btn { pointer-events: auto; min-width: 150px; min-height: 64px; padding: 14px 30px; border-radius: 16px; border: 2px solid var(--accent);
+    background: rgba(255, 209, 102, 0.14); color: var(--accent); font-size: 22px; font-weight: 800; cursor: pointer; margin-top: 18px; }
+  .scoreline { font-size: clamp(20px, 4vw, 34px); font-weight: 800; margin: 6px 0; }
+  .reason { font-size: clamp(17px, 3.2vw, 26px); font-weight: 700; color: #ff8a85; margin: 10px 0 0; }
+  .tip { font-size: clamp(15px, 3vw, 22px); color: var(--accent); margin: 6px 0 0; max-width: 640px; }
+  .stars { font-size: clamp(28px, 6vw, 52px); letter-spacing: 6px; margin: 4px 0; }
+
+  /* tutorial pointer */
+  #tutor { position: fixed; inset: 0; z-index: 45; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+  #tutor .box { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); text-align: center; }
+  #tutor .txt { font-size: clamp(24px, 5vw, 40px); font-weight: 900; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,0.8); }
+  #tutor .sub { font-size: clamp(15px, 3vw, 22px); color: var(--accent); font-weight: 700; margin-top: 6px; }
+  #tutor .hand { font-size: clamp(40px, 8vw, 64px); animation: point 0.9s ease-in-out infinite alternate; display: inline-block; }
+  @keyframes point { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+  #skipBtn { position: fixed; left: 50%; bottom: 120px; transform: translateX(-50%); z-index: 46; pointer-events: auto; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="flash"></div>
+<div id="crosshair"><div class="dot"></div><div class="h"></div><div class="v"></div></div>
+<div id="scope"></div>
+<div id="reticle">
+  <svg width="360" height="360" viewBox="-180 -180 360 360">
+    <circle r="168" fill="none" stroke="rgba(0,0,0,0.75)" stroke-width="28"/>
+    <circle r="150" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+    <line x1="-150" y1="0" x2="150" y2="0" stroke="rgba(0,0,0,0.8)" stroke-width="2"/>
+    <line x1="0" y1="-150" x2="0" y2="150" stroke="rgba(0,0,0,0.8)" stroke-width="2"/>
+    <g stroke="rgba(255,209,102,0.9)" stroke-width="2">
+      <line x1="-150" y1="-8" x2="-150" y2="8"/><line x1="-75" y1="-8" x2="-75" y2="8"/>
+      <line x1="75" y1="-8" x2="75" y2="8"/><line x1="150" y1="-8" x2="150" y2="8"/>
+      <line x1="-8" y1="-150" x2="8" y2="-150"/><line x1="-8" y1="-75" x2="8" y2="-75"/>
+      <line x1="-8" y1="75" x2="8" y2="75"/><line x1="-8" y1="150" x2="8" y2="150"/>
+    </g>
+    <circle r="3" fill="#ffd166"/>
+  </svg>
+</div>
+
+<div id="hud">
+  <div id="topbar">
+    <span class="chip" id="scoreChip">SCORE <b>0</b></span>
+    <span class="chip" id="bestChip">BEST <b>0</b></span>
+    <span class="chip" id="roundChip">ROUND <b>1</b></span>
+    <span class="chip red" id="ammoChip">AMMO <b>∞</b></span>
+  </div>
+  <div id="wind"><span class="arrow" id="windArrow">→</span><span id="windVal">0 km/h</span></div>
+  <div id="dist">🔭 <b id="distVal">0</b> m</div>
+  <div id="legend">
+    <svg width="34" height="34" viewBox="0 0 40 40">
+      <rect x="14" y="4" width="12" height="10" rx="2" fill="#e0524d"/>
+      <rect x="9" y="16" width="22" height="16" rx="3" fill="#e0524d"/>
+      <rect x="24" y="24" width="10" height="8" rx="1" fill="#2d2d34"/>
+      <circle cx="20" cy="27" r="3" fill="#ffb347"/>
+    </svg>
+    <span id="legendTxt">TARGET</span>
+  </div>
+</div>
+
+<div id="controls">
+  <button class="ctl" id="zoomBtn" type="button">🔭</button>
+  <button class="ctl" id="breathBtn" type="button">💨</button>
+  <button class="ctl fire" id="fireBtn" type="button">🎯</button>
+</div>
+<button id="muteBtn" type="button">🔊</button>
+
+<div id="titleScreen" class="overlay">
+  <h1 class="title">ROOFTOP<br>DEADEYE</h1>
+  <div class="tagline" id="tagline">One shot. Find the red robot.</div>
+  <div class="hint" id="startHint">Tap / Space to start</div>
+  <div class="hint controls" id="controlsHint">Aim: drag / mouse / WASD · Shoot: tap · Zoom: hold right-click · Steady: hold Shift</div>
+  <div class="scoreline" id="titleBest">BEST <span id="titleBestVal">0</span></div>
+</div>
+
+<div id="gameover" class="overlay hidden">
+  <h1 class="title" id="goTitle">MISSION FAILED</h1>
+  <div class="reason" id="goReason"></div>
+  <div class="tip" id="goTip"></div>
+  <div class="scoreline">SCORE <span id="goScore">0</span></div>
+  <div class="scoreline">BEST <span id="goBest">0</span></div>
+  <div class="hint" id="replayHint">Tap / Space to replay</div>
+</div>
+
+<div id="tutor" class="hidden">
+  <div class="box">
+    <div class="txt" id="tutorTxt">Shoot the red robot!</div>
+    <div class="sub" id="tutorSub">Tap / click to fire</div>
+    <div class="hand">👇</div>
+  </div>
+</div>
+<button id="skipBtn" class="btn hidden" type="button">Skip</button>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
